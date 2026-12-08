@@ -1,0 +1,1663 @@
+{
+  "audits": {
+    "math": {
+      "subject": "Mathematics",
+      "rows": 395,
+      "columns": 33,
+      "dtypes": {
+        "school": "string",
+        "sex": "string",
+        "age": "int64",
+        "address": "string",
+        "famsize": "string",
+        "Pstatus": "string",
+        "Medu": "int64",
+        "Fedu": "int64",
+        "Mjob": "string",
+        "Fjob": "string",
+        "reason": "string",
+        "guardian": "string",
+        "traveltime": "int64",
+        "studytime": "int64",
+        "failures": "int64",
+        "schoolsup": "string",
+        "famsup": "string",
+        "paid": "string",
+        "activities": "string",
+        "nursery": "string",
+        "higher": "string",
+        "internet": "string",
+        "romantic": "string",
+        "famrel": "int64",
+        "freetime": "int64",
+        "goout": "int64",
+        "Dalc": "int64",
+        "Walc": "int64",
+        "health": "int64",
+        "absences": "int64",
+        "G1": "int64",
+        "G2": "int64",
+        "G3": "int64"
+      },
+      "total_missing": 0,
+      "missing_by_col": {},
+      "exact_duplicates": 0,
+      "near_duplicates_29cols": 0,
+      "invalid_categories": {},
+      "out_of_range_numeric": {},
+      "g3_zero_count": 38,
+      "g3_zero_pct": 9.62
+    },
+    "por": {
+      "subject": "Portuguese",
+      "rows": 649,
+      "columns": 33,
+      "dtypes": {
+        "school": "string",
+        "sex": "string",
+        "age": "int64",
+        "address": "string",
+        "famsize": "string",
+        "Pstatus": "string",
+        "Medu": "int64",
+        "Fedu": "int64",
+        "Mjob": "string",
+        "Fjob": "string",
+        "reason": "string",
+        "guardian": "string",
+        "traveltime": "int64",
+        "studytime": "int64",
+        "failures": "int64",
+        "schoolsup": "string",
+        "famsup": "string",
+        "paid": "string",
+        "activities": "string",
+        "nursery": "string",
+        "higher": "string",
+        "internet": "string",
+        "romantic": "string",
+        "famrel": "int64",
+        "freetime": "int64",
+        "goout": "int64",
+        "Dalc": "int64",
+        "Walc": "int64",
+        "health": "int64",
+        "absences": "int64",
+        "G1": "int64",
+        "G2": "int64",
+        "G3": "int64"
+      },
+      "total_missing": 0,
+      "missing_by_col": {},
+      "exact_duplicates": 0,
+      "near_duplicates_29cols": 2,
+      "invalid_categories": {},
+      "out_of_range_numeric": {},
+      "g3_zero_count": 15,
+      "g3_zero_pct": 2.31
+    }
+  },
+  "eda": {
+    "grades": {
+      "graph": "01_grade_distributions.png",
+      "stats": {
+        "math": {
+          "G1": {
+            "mean": 10.91,
+            "std": 3.32,
+            "median": 11.0,
+            "q1": 8.0,
+            "q3": 13.0,
+            "zero_count": 0,
+            "pass_rate_pct": 64.05
+          },
+          "G2": {
+            "mean": 10.71,
+            "std": 3.76,
+            "median": 11.0,
+            "q1": 9.0,
+            "q3": 13.0,
+            "zero_count": 13,
+            "pass_rate_pct": 63.04
+          },
+          "G3": {
+            "mean": 10.42,
+            "std": 4.58,
+            "median": 11.0,
+            "q1": 8.0,
+            "q3": 14.0,
+            "zero_count": 38,
+            "pass_rate_pct": 67.09
+          },
+          "g3_zero_with_g2_zero": 13,
+          "g3_zero_with_g1_gt0": 38
+        },
+        "por": {
+          "G1": {
+            "mean": 11.4,
+            "std": 2.75,
+            "median": 11.0,
+            "q1": 10.0,
+            "q3": 13.0,
+            "zero_count": 1,
+            "pass_rate_pct": 75.81
+          },
+          "G2": {
+            "mean": 11.57,
+            "std": 2.91,
+            "median": 11.0,
+            "q1": 10.0,
+            "q3": 13.0,
+            "zero_count": 7,
+            "pass_rate_pct": 77.66
+          },
+          "G3": {
+            "mean": 11.91,
+            "std": 3.23,
+            "median": 12.0,
+            "q1": 10.0,
+            "q3": 14.0,
+            "zero_count": 15,
+            "pass_rate_pct": 84.59
+          },
+          "g3_zero_with_g2_zero": 7,
+          "g3_zero_with_g1_gt0": 15
+        }
+      }
+    },
+    "gender_age": {
+      "graph": "02_gender_age_distributions.png",
+      "stats": {
+        "math": {
+          "sex_test": {
+            "group_a": "F",
+            "n_a": 208,
+            "mean_a": 9.97,
+            "median_a": 10.0,
+            "pass_a": 63.94,
+            "group_b": "M",
+            "n_b": 187,
+            "mean_b": 10.91,
+            "median_b": 11.0,
+            "pass_b": 70.59,
+            "mannwhitney_u": 17138.0,
+            "p_value": 0.040653027692554924
+          },
+          "age_corr": {
+            "pearson_r": -0.1616,
+            "pearson_p": 0.0012714385457178116,
+            "spearman_rho": -0.1734,
+            "spearman_p": 0.0005354721839153024
+          },
+          "age_summary": [
+            {
+              "age": 15,
+              "count": 82,
+              "mean": 11.26,
+              "std": 4.6,
+              "median": 11.0,
+              "q1": 9.25,
+              "q3": 15.0,
+              "pass_rate_pct": 74.39
+            },
+            {
+              "age": 16,
+              "count": 104,
+              "mean": 11.03,
+              "std": 4.28,
+              "median": 11.0,
+              "q1": 9.0,
+              "q3": 14.0,
+              "pass_rate_pct": 74.04
+            },
+            {
+              "age": 17,
+              "count": 98,
+              "mean": 10.28,
+              "std": 4.29,
+              "median": 11.0,
+              "q1": 9.0,
+              "q3": 13.0,
+              "pass_rate_pct": 67.35
+            },
+            {
+              "age": 18,
+              "count": 82,
+              "mean": 9.55,
+              "std": 4.99,
+              "median": 10.0,
+              "q1": 8.0,
+              "q3": 13.0,
+              "pass_rate_pct": 58.54
+            },
+            {
+              "age": 19,
+              "count": 24,
+              "mean": 8.21,
+              "std": 4.61,
+              "median": 9.0,
+              "q1": 8.0,
+              "q3": 11.0,
+              "pass_rate_pct": 45.83
+            },
+            {
+              "age": 20,
+              "count": 3,
+              "mean": 14.0,
+              "std": 4.58,
+              "median": 15.0,
+              "q1": 12.0,
+              "q3": 16.5,
+              "pass_rate_pct": 66.67
+            },
+            {
+              "age": 21,
+              "count": 1,
+              "mean": 7.0,
+              "std": NaN,
+              "median": 7.0,
+              "q1": 7.0,
+              "q3": 7.0,
+              "pass_rate_pct": 0.0
+            },
+            {
+              "age": 22,
+              "count": 1,
+              "mean": 8.0,
+              "std": NaN,
+              "median": 8.0,
+              "q1": 8.0,
+              "q3": 8.0,
+              "pass_rate_pct": 0.0
+            }
+          ]
+        },
+        "por": {
+          "sex_test": {
+            "group_a": "F",
+            "n_a": 383,
+            "mean_a": 12.25,
+            "median_a": 12.0,
+            "pass_a": 86.95,
+            "group_b": "M",
+            "n_b": 266,
+            "mean_b": 11.41,
+            "median_b": 11.0,
+            "pass_b": 81.2,
+            "mannwhitney_u": 58916.5,
+            "p_value": 0.0006316613877703309
+          },
+          "age_corr": {
+            "pearson_r": -0.1065,
+            "pearson_p": 0.006612115288655411,
+            "spearman_rho": -0.0663,
+            "spearman_p": 0.09159617449943053
+          },
+          "age_summary": [
+            {
+              "age": 15,
+              "count": 112,
+              "mean": 12.11,
+              "std": 2.09,
+              "median": 12.0,
+              "q1": 11.0,
+              "q3": 14.0,
+              "pass_rate_pct": 89.29
+            },
+            {
+              "age": 16,
+              "count": 177,
+              "mean": 11.99,
+              "std": 2.88,
+              "median": 12.0,
+              "q1": 11.0,
+              "q3": 14.0,
+              "pass_rate_pct": 87.57
+            },
+            {
+              "age": 17,
+              "count": 179,
+              "mean": 12.27,
+              "std": 3.15,
+              "median": 12.0,
+              "q1": 10.0,
+              "q3": 15.0,
+              "pass_rate_pct": 84.36
+            },
+            {
+              "age": 18,
+              "count": 140,
+              "mean": 11.77,
+              "std": 4.15,
+              "median": 12.0,
+              "q1": 10.0,
+              "q3": 15.0,
+              "pass_rate_pct": 80.71
+            },
+            {
+              "age": 19,
+              "count": 32,
+              "mean": 9.53,
+              "std": 3.41,
+              "median": 10.0,
+              "q1": 9.0,
+              "q3": 11.0,
+              "pass_rate_pct": 68.75
+            },
+            {
+              "age": 20,
+              "count": 6,
+              "mean": 12.0,
+              "std": 2.45,
+              "median": 11.0,
+              "q1": 10.0,
+              "q3": 14.25,
+              "pass_rate_pct": 100.0
+            },
+            {
+              "age": 21,
+              "count": 2,
+              "mean": 11.0,
+              "std": 1.41,
+              "median": 11.0,
+              "q1": 10.5,
+              "q3": 11.5,
+              "pass_rate_pct": 100.0
+            },
+            {
+              "age": 22,
+              "count": 1,
+              "mean": 5.0,
+              "std": NaN,
+              "median": 5.0,
+              "q1": 5.0,
+              "q3": 5.0,
+              "pass_rate_pct": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "studytime": {
+      "graph": "03_studytime_vs_grades.png",
+      "stats": {
+        "math": {
+          "group_stats": [
+            {
+              "studytime": 1,
+              "count": 105,
+              "mean": 10.05,
+              "std": 4.96,
+              "median": 10.0,
+              "q1": 8.0,
+              "q3": 13.0,
+              "pass_rate_pct": 64.76
+            },
+            {
+              "studytime": 2,
+              "count": 198,
+              "mean": 10.17,
+              "std": 4.22,
+              "median": 11.0,
+              "q1": 8.0,
+              "q3": 13.0,
+              "pass_rate_pct": 64.65
+            },
+            {
+              "studytime": 3,
+              "count": 65,
+              "mean": 11.4,
+              "std": 4.64,
+              "median": 12.0,
+              "q1": 10.0,
+              "q3": 15.0,
+              "pass_rate_pct": 75.38
+            },
+            {
+              "studytime": 4,
+              "count": 27,
+              "mean": 11.26,
+              "std": 5.28,
+              "median": 12.0,
+              "q1": 9.0,
+              "q3": 14.5,
+              "pass_rate_pct": 74.07
+            }
+          ],
+          "kruskal": {
+            "kruskal_h": 7.5789,
+            "p_value": 0.055566544434365706
+          },
+          "corr": {
+            "pearson_r": 0.0978,
+            "pearson_p": 0.0520611546206285,
+            "spearman_rho": 0.1052,
+            "spearman_p": 0.0366735828712141
+          }
+        },
+        "por": {
+          "group_stats": [
+            {
+              "studytime": 1,
+              "count": 212,
+              "mean": 10.84,
+              "std": 3.22,
+              "median": 11.0,
+              "q1": 10.0,
+              "q3": 13.0,
+              "pass_rate_pct": 76.42
+            },
+            {
+              "studytime": 2,
+              "count": 305,
+              "mean": 12.09,
+              "std": 3.24,
+              "median": 12.0,
+              "q1": 10.0,
+              "q3": 14.0,
+              "pass_rate_pct": 86.56
+            },
+            {
+              "studytime": 3,
+              "count": 97,
+              "mean": 13.23,
+              "std": 2.5,
+              "median": 13.0,
+              "q1": 12.0,
+              "q3": 15.0,
+              "pass_rate_pct": 92.78
+            },
+            {
+              "studytime": 4,
+              "count": 35,
+              "mean": 13.06,
+              "std": 3.04,
+              "median": 13.0,
+              "q1": 11.0,
+              "q3": 15.0,
+              "pass_rate_pct": 94.29
+            }
+          ],
+          "kruskal": {
+            "kruskal_h": 50.3162,
+            "p_value": 6.841570528918375e-11
+          },
+          "corr": {
+            "pearson_r": 0.2498,
+            "pearson_p": 1.0908085906064388e-10,
+            "spearman_rho": 0.2747,
+            "spearman_p": 1.060624038270125e-12
+          }
+        }
+      }
+    },
+    "absences": {
+      "graph": "04_absences_vs_grades.png",
+      "stats": {
+        "math": {
+          "corr_all": {
+            "pearson_r": 0.0342,
+            "pearson_p": 0.49733179554352647,
+            "spearman_rho": 0.0177,
+            "spearman_p": 0.7253626110680619
+          },
+          "corr_nonzero_g3": {
+            "pearson_r": -0.2131,
+            "pearson_p": 4.916538246846133e-05,
+            "spearman_rho": -0.2442,
+            "spearman_p": 3.031825957781474e-06
+          },
+          "zero_g3_mean_absences": 0.0,
+          "nonzero_g3_mean_absences": 6.32,
+          "bin_stats": [
+            {
+              "absence_bin": "0",
+              "count": 115,
+              "mean": 8.44,
+              "std": 6.47,
+              "median": 10.0,
+              "q1": 0.0,
+              "q3": 14.0,
+              "pass_rate_pct": 56.52
+            },
+            {
+              "absence_bin": "1-5",
+              "count": 134,
+              "mean": 11.65,
+              "std": 3.11,
+              "median": 11.0,
+              "q1": 10.0,
+              "q3": 14.0,
+              "pass_rate_pct": 78.36
+            },
+            {
+              "absence_bin": "6-10",
+              "count": 80,
+              "mean": 11.4,
+              "std": 3.23,
+              "median": 11.0,
+              "q1": 9.0,
+              "q3": 14.0,
+              "pass_rate_pct": 73.75
+            },
+            {
+              "absence_bin": "11-20",
+              "count": 51,
+              "mean": 10.12,
+              "std": 3.0,
+              "median": 10.0,
+              "q1": 8.0,
+              "q3": 12.0,
+              "pass_rate_pct": 56.86
+            },
+            {
+              "absence_bin": ">20",
+              "count": 15,
+              "mean": 10.27,
+              "std": 3.84,
+              "median": 9.0,
+              "q1": 8.0,
+              "q3": 11.0,
+              "pass_rate_pct": 46.67
+            }
+          ]
+        },
+        "por": {
+          "corr_all": {
+            "pearson_r": -0.0914,
+            "pearson_p": 0.01989562393916069,
+            "spearman_rho": -0.1585,
+            "spearman_p": 4.9919385182026236e-05
+          },
+          "corr_nonzero_g3": {
+            "pearson_r": -0.196,
+            "pearson_p": 6.539929820925447e-07,
+            "spearman_rho": -0.2141,
+            "spearman_p": 5.234921474040238e-08
+          },
+          "zero_g3_mean_absences": 0.0,
+          "nonzero_g3_mean_absences": 3.75,
+          "bin_stats": [
+            {
+              "absence_bin": "0",
+              "count": 244,
+              "mean": 12.04,
+              "std": 4.07,
+              "median": 13.0,
+              "q1": 10.0,
+              "q3": 15.0,
+              "pass_rate_pct": 86.07
+            },
+            {
+              "absence_bin": "1-5",
+              "count": 234,
+              "mean": 12.06,
+              "std": 2.54,
+              "median": 12.0,
+              "q1": 10.0,
+              "q3": 14.0,
+              "pass_rate_pct": 86.32
+            },
+            {
+              "absence_bin": "6-10",
+              "count": 122,
+              "mean": 11.85,
+              "std": 2.66,
+              "median": 11.0,
+              "q1": 10.0,
+              "q3": 14.0,
+              "pass_rate_pct": 81.97
+            },
+            {
+              "absence_bin": "11-20",
+              "count": 41,
+              "mean": 10.63,
+              "std": 2.27,
+              "median": 11.0,
+              "q1": 10.0,
+              "q3": 12.0,
+              "pass_rate_pct": 78.05
+            },
+            {
+              "absence_bin": ">20",
+              "count": 8,
+              "mean": 10.75,
+              "std": 3.33,
+              "median": 10.0,
+              "q1": 8.75,
+              "q3": 13.25,
+              "pass_rate_pct": 62.5
+            }
+          ]
+        }
+      }
+    },
+    "failures": {
+      "graph": "05_failures_vs_grades.png",
+      "stats": {
+        "math": {
+          "group_stats": [
+            {
+              "failures": 0,
+              "count": 312,
+              "mean": 11.25,
+              "std": 4.17,
+              "median": 11.0,
+              "q1": 9.75,
+              "q3": 14.0,
+              "pass_rate_pct": 75.0
+            },
+            {
+              "failures": 1,
+              "count": 50,
+              "mean": 8.12,
+              "std": 4.71,
+              "median": 9.0,
+              "q1": 7.0,
+              "q3": 11.75,
+              "pass_rate_pct": 48.0
+            },
+            {
+              "failures": 2,
+              "count": 17,
+              "mean": 6.24,
+              "std": 4.84,
+              "median": 8.0,
+              "q1": 0.0,
+              "q3": 9.0,
+              "pass_rate_pct": 17.65
+            },
+            {
+              "failures": 3,
+              "count": 16,
+              "mean": 5.69,
+              "std": 4.19,
+              "median": 7.0,
+              "q1": 0.0,
+              "q3": 9.25,
+              "pass_rate_pct": 25.0
+            }
+          ],
+          "kruskal": {
+            "kruskal_h": 53.1151,
+            "p_value": 1.7326673682737874e-11
+          },
+          "corr": {
+            "pearson_r": -0.3604,
+            "pearson_p": 1.4656628247881525e-13,
+            "spearman_rho": -0.3612,
+            "spearman_p": 1.2818799782347247e-13
+          }
+        },
+        "por": {
+          "group_stats": [
+            {
+              "failures": 0,
+              "count": 549,
+              "mean": 12.51,
+              "std": 2.83,
+              "median": 12.0,
+              "q1": 11.0,
+              "q3": 14.0,
+              "pass_rate_pct": 90.71
+            },
+            {
+              "failures": 1,
+              "count": 70,
+              "mean": 8.64,
+              "std": 3.44,
+              "median": 10.0,
+              "q1": 8.0,
+              "q3": 10.0,
+              "pass_rate_pct": 54.29
+            },
+            {
+              "failures": 2,
+              "count": 16,
+              "mean": 8.81,
+              "std": 3.21,
+              "median": 9.5,
+              "q1": 7.75,
+              "q3": 10.0,
+              "pass_rate_pct": 50.0
+            },
+            {
+              "failures": 3,
+              "count": 14,
+              "mean": 8.07,
+              "std": 2.79,
+              "median": 8.5,
+              "q1": 8.0,
+              "q3": 10.0,
+              "pass_rate_pct": 35.71
+            }
+          ],
+          "kruskal": {
+            "kruskal_h": 130.6591,
+            "p_value": 3.8997335139424093e-28
+          },
+          "corr": {
+            "pearson_r": -0.3933,
+            "pearson_p": 1.9341532697780614e-25,
+            "spearman_rho": -0.4484,
+            "spearman_p": 2.0474600172120225e-33
+          }
+        }
+      }
+    },
+    "parental_edu": {
+      "graph": "06_parental_education_vs_grades.png",
+      "stats": {
+        "math": {
+          "Medu": {
+            "group_stats": [
+              {
+                "Medu": 0,
+                "count": 3,
+                "mean": 13.0,
+                "std": 3.46,
+                "median": 15.0,
+                "q1": 12.0,
+                "q3": 15.0,
+                "pass_rate_pct": 66.67
+              },
+              {
+                "Medu": 1,
+                "count": 59,
+                "mean": 8.68,
+                "std": 4.36,
+                "median": 10.0,
+                "q1": 7.5,
+                "q3": 11.0,
+                "pass_rate_pct": 57.63
+              },
+              {
+                "Medu": 2,
+                "count": 103,
+                "mean": 9.73,
+                "std": 4.64,
+                "median": 11.0,
+                "q1": 8.0,
+                "q3": 13.0,
+                "pass_rate_pct": 65.05
+              },
+              {
+                "Medu": 3,
+                "count": 99,
+                "mean": 10.3,
+                "std": 4.62,
+                "median": 10.0,
+                "q1": 8.0,
+                "q3": 13.0,
+                "pass_rate_pct": 64.65
+              },
+              {
+                "Medu": 4,
+                "count": 131,
+                "mean": 11.76,
+                "std": 4.27,
+                "median": 12.0,
+                "q1": 9.5,
+                "q3": 15.0,
+                "pass_rate_pct": 74.81
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 24.1039,
+              "p_value": 7.613386492953157e-05
+            },
+            "corr": {
+              "pearson_r": 0.2171,
+              "pearson_p": 1.3361073236910275e-05,
+              "spearman_rho": 0.225,
+              "spearman_p": 6.290448010609438e-06
+            }
+          },
+          "Fedu": {
+            "group_stats": [
+              {
+                "Fedu": 0,
+                "count": 2,
+                "mean": 13.0,
+                "std": 4.24,
+                "median": 13.0,
+                "q1": 11.5,
+                "q3": 14.5,
+                "pass_rate_pct": 100.0
+              },
+              {
+                "Fedu": 1,
+                "count": 82,
+                "mean": 9.16,
+                "std": 4.56,
+                "median": 10.0,
+                "q1": 7.0,
+                "q3": 12.0,
+                "pass_rate_pct": 57.32
+              },
+              {
+                "Fedu": 2,
+                "count": 115,
+                "mean": 10.26,
+                "std": 4.73,
+                "median": 11.0,
+                "q1": 8.5,
+                "q3": 13.5,
+                "pass_rate_pct": 66.96
+              },
+              {
+                "Fedu": 3,
+                "count": 100,
+                "mean": 10.66,
+                "std": 4.15,
+                "median": 10.0,
+                "q1": 9.0,
+                "q3": 13.0,
+                "pass_rate_pct": 67.0
+              },
+              {
+                "Fedu": 4,
+                "count": 96,
+                "mean": 11.36,
+                "std": 4.67,
+                "median": 12.0,
+                "q1": 9.75,
+                "q3": 14.25,
+                "pass_rate_pct": 75.0
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 14.6774,
+              "p_value": 0.0054193733459539945
+            },
+            "corr": {
+              "pearson_r": 0.1525,
+              "pearson_p": 0.0023799726323398716,
+              "spearman_rho": 0.17,
+              "spearman_p": 0.0006895636032614361
+            }
+          }
+        },
+        "por": {
+          "Medu": {
+            "group_stats": [
+              {
+                "Medu": 0,
+                "count": 6,
+                "mean": 11.67,
+                "std": 1.75,
+                "median": 11.0,
+                "q1": 11.0,
+                "q3": 11.75,
+                "pass_rate_pct": 100.0
+              },
+              {
+                "Medu": 1,
+                "count": 143,
+                "mean": 10.8,
+                "std": 3.16,
+                "median": 11.0,
+                "q1": 9.0,
+                "q3": 13.0,
+                "pass_rate_pct": 74.13
+              },
+              {
+                "Medu": 2,
+                "count": 186,
+                "mean": 11.66,
+                "std": 3.06,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 13.0,
+                "pass_rate_pct": 85.48
+              },
+              {
+                "Medu": 3,
+                "count": 139,
+                "mean": 11.92,
+                "std": 3.12,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 14.0,
+                "pass_rate_pct": 84.17
+              },
+              {
+                "Medu": 4,
+                "count": 175,
+                "mean": 13.07,
+                "std": 3.24,
+                "median": 13.0,
+                "q1": 11.0,
+                "q3": 15.0,
+                "pass_rate_pct": 92.0
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 57.215,
+              "p_value": 1.1151044572392797e-11
+            },
+            "corr": {
+              "pearson_r": 0.2402,
+              "pearson_p": 5.752228899275312e-10,
+              "spearman_rho": 0.2839,
+              "spearman_p": 1.6882115741599869e-13
+            }
+          },
+          "Fedu": {
+            "group_stats": [
+              {
+                "Fedu": 0,
+                "count": 7,
+                "mean": 12.14,
+                "std": 2.79,
+                "median": 11.0,
+                "q1": 10.5,
+                "q3": 12.5,
+                "pass_rate_pct": 100.0
+              },
+              {
+                "Fedu": 1,
+                "count": 174,
+                "mean": 10.94,
+                "std": 3.42,
+                "median": 11.0,
+                "q1": 9.0,
+                "q3": 13.0,
+                "pass_rate_pct": 74.14
+              },
+              {
+                "Fedu": 2,
+                "count": 209,
+                "mean": 11.78,
+                "std": 3.45,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 14.0,
+                "pass_rate_pct": 85.17
+              },
+              {
+                "Fedu": 3,
+                "count": 131,
+                "mean": 12.38,
+                "std": 2.49,
+                "median": 12.0,
+                "q1": 11.0,
+                "q3": 14.0,
+                "pass_rate_pct": 92.37
+              },
+              {
+                "Fedu": 4,
+                "count": 128,
+                "mean": 12.92,
+                "std": 2.92,
+                "median": 13.0,
+                "q1": 11.0,
+                "q3": 15.0,
+                "pass_rate_pct": 89.06
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 36.7853,
+              "p_value": 1.994366156421907e-07
+            },
+            "corr": {
+              "pearson_r": 0.2118,
+              "pearson_p": 5.116520322561891e-08,
+              "spearman_rho": 0.2346,
+              "spearman_p": 1.443697180189801e-09
+            }
+          }
+        }
+      }
+    },
+    "support_paid": {
+      "graph": "07_support_and_paid_vs_grades.png",
+      "stats": {
+        "math": {
+          "schoolsup": {
+            "group_a": "no",
+            "n_a": 344,
+            "mean_a": 10.56,
+            "median_a": 11.0,
+            "pass_a": 68.9,
+            "group_b": "yes",
+            "n_b": 51,
+            "mean_b": 9.43,
+            "median_b": 10.0,
+            "pass_b": 54.9,
+            "mannwhitney_u": 11037.0,
+            "p_value": 0.002802366967436669
+          },
+          "famsup": {
+            "group_a": "no",
+            "n_a": 153,
+            "mean_a": 10.64,
+            "median_a": 11.0,
+            "pass_a": 70.59,
+            "group_b": "yes",
+            "n_b": 242,
+            "mean_b": 10.27,
+            "median_b": 11.0,
+            "pass_b": 64.88,
+            "mannwhitney_u": 19616.0,
+            "p_value": 0.3165433307095601
+          },
+          "paid": {
+            "group_a": "no",
+            "n_a": 214,
+            "mean_a": 9.99,
+            "median_a": 11.0,
+            "pass_a": 63.08,
+            "group_b": "yes",
+            "n_b": 181,
+            "mean_b": 10.92,
+            "median_b": 11.0,
+            "pass_b": 71.82,
+            "mannwhitney_u": 18005.5,
+            "p_value": 0.2267174723224844
+          }
+        },
+        "por": {
+          "schoolsup": {
+            "group_a": "no",
+            "n_a": 581,
+            "mean_a": 11.98,
+            "median_a": 12.0,
+            "pass_a": 84.17,
+            "group_b": "yes",
+            "n_b": 68,
+            "mean_b": 11.28,
+            "median_b": 11.0,
+            "pass_b": 88.24,
+            "mannwhitney_u": 22988.0,
+            "p_value": 0.026106179300501894
+          },
+          "famsup": {
+            "group_a": "no",
+            "n_a": 251,
+            "mean_a": 11.67,
+            "median_a": 12.0,
+            "pass_a": 82.87,
+            "group_b": "yes",
+            "n_b": 398,
+            "mean_b": 12.06,
+            "median_b": 12.0,
+            "pass_b": 85.68,
+            "mannwhitney_u": 48221.5,
+            "p_value": 0.45493842458472633
+          },
+          "paid": {
+            "group_a": "no",
+            "n_a": 610,
+            "mean_a": 11.95,
+            "median_a": 12.0,
+            "pass_a": 85.08,
+            "group_b": "yes",
+            "n_b": 39,
+            "mean_b": 11.21,
+            "median_b": 12.0,
+            "pass_b": 76.92,
+            "mannwhitney_u": 13521.5,
+            "p_value": 0.14940988420807885
+          }
+        }
+      }
+    },
+    "internet_activities": {
+      "graph": "08_internet_activities_vs_grades.png",
+      "stats": {
+        "math": {
+          "internet": {
+            "group_a": "no",
+            "n_a": 66,
+            "mean_a": 9.41,
+            "median_a": 10.0,
+            "pass_a": 60.61,
+            "group_b": "yes",
+            "n_b": 329,
+            "mean_b": 10.62,
+            "median_b": 11.0,
+            "pass_b": 68.39,
+            "mannwhitney_u": 9053.0,
+            "p_value": 0.03239630657913107
+          },
+          "activities": {
+            "group_a": "no",
+            "n_a": 194,
+            "mean_a": 10.34,
+            "median_a": 11.0,
+            "pass_a": 66.49,
+            "group_b": "yes",
+            "n_b": 201,
+            "mean_b": 10.49,
+            "median_b": 11.0,
+            "pass_b": 67.66,
+            "mannwhitney_u": 18912.0,
+            "p_value": 0.6048582746261837
+          }
+        },
+        "por": {
+          "internet": {
+            "group_a": "no",
+            "n_a": 151,
+            "mean_a": 11.03,
+            "median_a": 11.0,
+            "pass_a": 78.81,
+            "group_b": "yes",
+            "n_b": 498,
+            "mean_b": 12.17,
+            "median_b": 12.0,
+            "pass_b": 86.35,
+            "mannwhitney_u": 29581.5,
+            "p_value": 6.389702349023713e-05
+          },
+          "activities": {
+            "group_a": "no",
+            "n_a": 334,
+            "mean_a": 11.72,
+            "median_a": 11.0,
+            "pass_a": 82.93,
+            "group_b": "yes",
+            "n_b": 315,
+            "mean_b": 12.1,
+            "median_b": 12.0,
+            "pass_b": 86.35,
+            "mannwhitney_u": 47655.5,
+            "p_value": 0.03693434074924762
+          }
+        }
+      }
+    },
+    "alcohol": {
+      "graph": "09_alcohol_vs_grades.png",
+      "stats": {
+        "math": {
+          "Dalc": {
+            "group_stats": [
+              {
+                "Dalc": 1,
+                "count": 276,
+                "mean": 10.73,
+                "std": 4.68,
+                "median": 11.0,
+                "q1": 9.0,
+                "q3": 14.0,
+                "pass_rate_pct": 69.93
+              },
+              {
+                "Dalc": 2,
+                "count": 75,
+                "mean": 9.25,
+                "std": 4.81,
+                "median": 10.0,
+                "q1": 8.0,
+                "q3": 12.0,
+                "pass_rate_pct": 58.67
+              },
+              {
+                "Dalc": 3,
+                "count": 26,
+                "mean": 10.5,
+                "std": 3.44,
+                "median": 10.0,
+                "q1": 9.0,
+                "q3": 12.75,
+                "pass_rate_pct": 65.38
+              },
+              {
+                "Dalc": 4,
+                "count": 9,
+                "mean": 9.89,
+                "std": 2.62,
+                "median": 9.0,
+                "q1": 9.0,
+                "q3": 12.0,
+                "pass_rate_pct": 44.44
+              },
+              {
+                "Dalc": 5,
+                "count": 9,
+                "mean": 10.67,
+                "std": 2.69,
+                "median": 11.0,
+                "q1": 10.0,
+                "q3": 13.0,
+                "pass_rate_pct": 77.78
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 7.4746,
+              "p_value": 0.1128363680550145
+            },
+            "corr": {
+              "pearson_r": -0.0547,
+              "pearson_p": 0.27849147835985993,
+              "spearman_rho": -0.1209,
+              "spearman_p": 0.0161751002102809
+            }
+          },
+          "Walc": {
+            "group_stats": [
+              {
+                "Walc": 1,
+                "count": 151,
+                "mean": 10.74,
+                "std": 5.13,
+                "median": 11.0,
+                "q1": 8.5,
+                "q3": 14.5,
+                "pass_rate_pct": 66.89
+              },
+              {
+                "Walc": 2,
+                "count": 85,
+                "mean": 10.08,
+                "std": 4.95,
+                "median": 11.0,
+                "q1": 8.0,
+                "q3": 14.0,
+                "pass_rate_pct": 70.59
+              },
+              {
+                "Walc": 3,
+                "count": 80,
+                "mean": 10.72,
+                "std": 3.7,
+                "median": 10.0,
+                "q1": 9.0,
+                "q3": 13.0,
+                "pass_rate_pct": 68.75
+              },
+              {
+                "Walc": 4,
+                "count": 51,
+                "mean": 9.69,
+                "std": 3.62,
+                "median": 10.0,
+                "q1": 8.0,
+                "q3": 12.0,
+                "pass_rate_pct": 60.78
+              },
+              {
+                "Walc": 5,
+                "count": 28,
+                "mean": 10.14,
+                "std": 4.13,
+                "median": 10.0,
+                "q1": 8.0,
+                "q3": 13.0,
+                "pass_rate_pct": 64.29
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 5.453,
+              "p_value": 0.24389417301554742
+            },
+            "corr": {
+              "pearson_r": -0.0519,
+              "pearson_p": 0.30315210798425696,
+              "spearman_rho": -0.1045,
+              "spearman_p": 0.03797037796122459
+            }
+          }
+        },
+        "por": {
+          "Dalc": {
+            "group_stats": [
+              {
+                "Dalc": 1,
+                "count": 451,
+                "mean": 12.3,
+                "std": 3.1,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 14.0,
+                "pass_rate_pct": 87.14
+              },
+              {
+                "Dalc": 2,
+                "count": 121,
+                "mean": 11.36,
+                "std": 3.33,
+                "median": 11.0,
+                "q1": 10.0,
+                "q3": 13.0,
+                "pass_rate_pct": 80.17
+              },
+              {
+                "Dalc": 3,
+                "count": 43,
+                "mean": 11.14,
+                "std": 2.25,
+                "median": 11.0,
+                "q1": 10.0,
+                "q3": 12.0,
+                "pass_rate_pct": 83.72
+              },
+              {
+                "Dalc": 4,
+                "count": 17,
+                "mean": 8.94,
+                "std": 5.13,
+                "median": 11.0,
+                "q1": 9.0,
+                "q3": 12.0,
+                "pass_rate_pct": 70.59
+              },
+              {
+                "Dalc": 5,
+                "count": 17,
+                "mean": 10.24,
+                "std": 2.95,
+                "median": 10.0,
+                "q1": 9.0,
+                "q3": 11.0,
+                "pass_rate_pct": 64.71
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 29.6651,
+              "p_value": 5.726098372825501e-06
+            },
+            "corr": {
+              "pearson_r": -0.2047,
+              "pearson_p": 1.4320359116837812e-07,
+              "spearman_rho": -0.2084,
+              "spearman_p": 8.431899905202901e-08
+            }
+          },
+          "Walc": {
+            "group_stats": [
+              {
+                "Walc": 1,
+                "count": 247,
+                "mean": 12.36,
+                "std": 3.06,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 14.0,
+                "pass_rate_pct": 88.66
+              },
+              {
+                "Walc": 2,
+                "count": 150,
+                "mean": 12.26,
+                "std": 3.09,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 14.0,
+                "pass_rate_pct": 86.0
+              },
+              {
+                "Walc": 3,
+                "count": 120,
+                "mean": 11.67,
+                "std": 3.64,
+                "median": 12.0,
+                "q1": 10.0,
+                "q3": 14.0,
+                "pass_rate_pct": 80.83
+              },
+              {
+                "Walc": 4,
+                "count": 87,
+                "mean": 11.03,
+                "std": 2.81,
+                "median": 11.0,
+                "q1": 10.0,
+                "q3": 13.0,
+                "pass_rate_pct": 81.61
+              },
+              {
+                "Walc": 5,
+                "count": 45,
+                "mean": 10.56,
+                "std": 3.58,
+                "median": 11.0,
+                "q1": 9.0,
+                "q3": 12.0,
+                "pass_rate_pct": 73.33
+              }
+            ],
+            "kruskal": {
+              "kruskal_h": 24.2972,
+              "p_value": 6.963141843832882e-05
+            },
+            "corr": {
+              "pearson_r": -0.1766,
+              "pearson_p": 5.999493279858832e-06,
+              "spearman_rho": -0.1709,
+              "spearman_p": 1.2005527057374415e-05
+            }
+          }
+        }
+      }
+    },
+    "correlations": {
+      "heatmap_graph": "10_correlation_heatmaps.png",
+      "independent_graph": "11_independent_feature_correlations.png",
+      "grade_autocorrelations": {
+        "math": {
+          "g1_g3_pearson": {
+            "pearson_r": 0.8015,
+            "pearson_p": 9.001430312274844e-90,
+            "spearman_rho": 0.878,
+            "spearman_p": 8.141179548869104e-128
+          },
+          "g2_g3_pearson": {
+            "pearson_r": 0.9049,
+            "pearson_p": 7.625719154048129e-148,
+            "spearman_rho": 0.9571,
+            "spearman_p": 1.4253415127948089e-213
+          },
+          "g1_g3_spearman": 0.878,
+          "g2_g3_spearman": 0.9571
+        },
+        "por": {
+          "g1_g3_pearson": {
+            "pearson_r": 0.8264,
+            "pearson_p": 1.617571007348996e-163,
+            "spearman_rho": 0.8833,
+            "spearman_p": 4.987374514659753e-215
+          },
+          "g2_g3_pearson": {
+            "pearson_r": 0.9185,
+            "pearson_p": 5.6424014895885155e-263,
+            "spearman_rho": 0.9445,
+            "spearman_p": 0.0
+          },
+          "g1_g3_spearman": 0.8833,
+          "g2_g3_spearman": 0.9445
+        }
+      },
+      "independent_correlations": {
+        "math": [
+          {
+            "feature": "failures",
+            "pearson_r": -0.3604,
+            "pearson_p": 1.4656628247881525e-13,
+            "spearman_rho": -0.3612,
+            "spearman_p": 1.2818799782347247e-13
+          },
+          {
+            "feature": "Medu",
+            "pearson_r": 0.2171,
+            "pearson_p": 1.3361073236910275e-05,
+            "spearman_rho": 0.225,
+            "spearman_p": 6.290448010609438e-06
+          },
+          {
+            "feature": "age",
+            "pearson_r": -0.1616,
+            "pearson_p": 0.0012714385457178116,
+            "spearman_rho": -0.1734,
+            "spearman_p": 0.0005354721839153024
+          },
+          {
+            "feature": "Fedu",
+            "pearson_r": 0.1525,
+            "pearson_p": 0.0023799726323398716,
+            "spearman_rho": 0.17,
+            "spearman_p": 0.0006895636032614361
+          },
+          {
+            "feature": "goout",
+            "pearson_r": -0.1328,
+            "pearson_p": 0.008229000450140299,
+            "spearman_rho": -0.1661,
+            "spearman_p": 0.0009192641404671142
+          },
+          {
+            "feature": "Dalc",
+            "pearson_r": -0.0547,
+            "pearson_p": 0.27849147835985993,
+            "spearman_rho": -0.1209,
+            "spearman_p": 0.0161751002102809
+          },
+          {
+            "feature": "traveltime",
+            "pearson_r": -0.1171,
+            "pearson_p": 0.019869825965061066,
+            "spearman_rho": -0.1205,
+            "spearman_p": 0.01654591375678408
+          },
+          {
+            "feature": "studytime",
+            "pearson_r": 0.0978,
+            "pearson_p": 0.0520611546206285,
+            "spearman_rho": 0.1052,
+            "spearman_p": 0.0366735828712141
+          },
+          {
+            "feature": "Walc",
+            "pearson_r": -0.0519,
+            "pearson_p": 0.30315210798425696,
+            "spearman_rho": -0.1045,
+            "spearman_p": 0.03797037796122459
+          },
+          {
+            "feature": "famrel",
+            "pearson_r": 0.0514,
+            "pearson_p": 0.30855202104627283,
+            "spearman_rho": 0.055,
+            "spearman_p": 0.2757107465573685
+          },
+          {
+            "feature": "health",
+            "pearson_r": -0.0613,
+            "pearson_p": 0.22387701011515648,
+            "spearman_rho": -0.0478,
+            "spearman_p": 0.3434711866015718
+          },
+          {
+            "feature": "absences",
+            "pearson_r": 0.0342,
+            "pearson_p": 0.49733179554352647,
+            "spearman_rho": 0.0177,
+            "spearman_p": 0.7253626110680619
+          },
+          {
+            "feature": "freetime",
+            "pearson_r": 0.0113,
+            "pearson_p": 0.8227402473530073,
+            "spearman_rho": -0.005,
+            "spearman_p": 0.921190102309402
+          }
+        ],
+        "por": [
+          {
+            "feature": "failures",
+            "pearson_r": -0.3933,
+            "pearson_p": 1.9341532697780614e-25,
+            "spearman_rho": -0.4484,
+            "spearman_p": 2.0474600172120225e-33
+          },
+          {
+            "feature": "Medu",
+            "pearson_r": 0.2402,
+            "pearson_p": 5.752228899275312e-10,
+            "spearman_rho": 0.2839,
+            "spearman_p": 1.6882115741599869e-13
+          },
+          {
+            "feature": "studytime",
+            "pearson_r": 0.2498,
+            "pearson_p": 1.0908085906064388e-10,
+            "spearman_rho": 0.2747,
+            "spearman_p": 1.060624038270125e-12
+          },
+          {
+            "feature": "Fedu",
+            "pearson_r": 0.2118,
+            "pearson_p": 5.116520322561891e-08,
+            "spearman_rho": 0.2346,
+            "spearman_p": 1.443697180189801e-09
+          },
+          {
+            "feature": "Dalc",
+            "pearson_r": -0.2047,
+            "pearson_p": 1.4320359116837812e-07,
+            "spearman_rho": -0.2084,
+            "spearman_p": 8.431899905202901e-08
+          },
+          {
+            "feature": "Walc",
+            "pearson_r": -0.1766,
+            "pearson_p": 5.999493279858832e-06,
+            "spearman_rho": -0.1709,
+            "spearman_p": 1.2005527057374415e-05
+          },
+          {
+            "feature": "absences",
+            "pearson_r": -0.0914,
+            "pearson_p": 0.01989562393916069,
+            "spearman_rho": -0.1585,
+            "spearman_p": 4.9919385182026236e-05
+          },
+          {
+            "feature": "traveltime",
+            "pearson_r": -0.1272,
+            "pearson_p": 0.001167357288492745,
+            "spearman_rho": -0.1469,
+            "spearman_p": 0.00017212805696742878
+          },
+          {
+            "feature": "freetime",
+            "pearson_r": -0.1227,
+            "pearson_p": 0.0017374839458200134,
+            "spearman_rho": -0.1284,
+            "spearman_p": 0.0010466566030403654
+          },
+          {
+            "feature": "health",
+            "pearson_r": -0.0989,
+            "pearson_p": 0.011748773079979869,
+            "spearman_rho": -0.1057,
+            "spearman_p": 0.00705158550620927
+          },
+          {
+            "feature": "goout",
+            "pearson_r": -0.0876,
+            "pearson_p": 0.025569874567814857,
+            "spearman_rho": -0.105,
+            "spearman_p": 0.007443395180141002
+          },
+          {
+            "feature": "age",
+            "pearson_r": -0.1065,
+            "pearson_p": 0.006612115288655411,
+            "spearman_rho": -0.0663,
+            "spearman_p": 0.09159617449943053
+          },
+          {
+            "feature": "famrel",
+            "pearson_r": 0.0634,
+            "pearson_p": 0.10681752001746567,
+            "spearman_rho": 0.0478,
+            "spearman_p": 0.22439024479973885
+          }
+        ]
+      }
+    }
+  }
+}

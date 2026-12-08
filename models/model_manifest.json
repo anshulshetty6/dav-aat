@@ -1,0 +1,546 @@
+{
+  "models": [
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Linear Regression",
+      "model_slug": "linear_regression",
+      "best_params": {},
+      "cv_primary_mean": 4.607,
+      "cv_primary_std": 0.3271,
+      "cv_secondary_mean": -0.0924,
+      "cv_secondary_std": 0.2233,
+      "model_path": "models/math_reg_early_linear_regression.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Decision Tree Regressor",
+      "model_slug": "decision_tree_regressor",
+      "best_params": {
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 10
+      },
+      "cv_primary_mean": 4.1056,
+      "cv_primary_std": 0.2154,
+      "cv_secondary_mean": 0.1279,
+      "cv_secondary_std": 0.1853,
+      "model_path": "models/math_reg_early_decision_tree_regressor.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Random Forest Regressor",
+      "model_slug": "random_forest_regressor",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 200
+      },
+      "cv_primary_mean": 3.936,
+      "cv_primary_std": 0.2963,
+      "cv_secondary_mean": 0.2071,
+      "cv_secondary_std": 0.1493,
+      "model_path": "models/math_reg_early_random_forest_regressor.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Gradient Boosting Regressor",
+      "model_slug": "gradient_boosting_regressor",
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 3.9318,
+      "cv_primary_std": 0.3486,
+      "cv_secondary_mean": 0.216,
+      "cv_secondary_std": 0.1069,
+      "model_path": "models/math_reg_early_gradient_boosting_regressor.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "classification",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Logistic Regression",
+      "model_slug": "logistic_regression",
+      "best_params": {},
+      "cv_primary_mean": 0.6838,
+      "cv_primary_std": 0.0427,
+      "cv_secondary_mean": 0.7805,
+      "cv_secondary_std": 0.0227,
+      "model_path": "models/math_cls_early_logistic_regression.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "classification",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Decision Tree Classifier",
+      "model_slug": "decision_tree_classifier",
+      "best_params": {
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 2
+      },
+      "cv_primary_mean": 0.6994,
+      "cv_primary_std": 0.0218,
+      "cv_secondary_mean": 0.7946,
+      "cv_secondary_std": 0.0116,
+      "model_path": "models/math_cls_early_decision_tree_classifier.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "classification",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Random Forest Classifier",
+      "model_slug": "random_forest_classifier",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 5,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 0.7089,
+      "cv_primary_std": 0.0255,
+      "cv_secondary_mean": 0.8159,
+      "cv_secondary_std": 0.0166,
+      "model_path": "models/math_cls_early_random_forest_classifier.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Linear Regression",
+      "model_slug": "linear_regression",
+      "best_params": {},
+      "cv_primary_mean": 1.9869,
+      "cv_primary_std": 0.3611,
+      "cv_secondary_mean": 0.8039,
+      "cv_secondary_std": 0.0317,
+      "model_path": "models/math_reg_midyear_linear_regression.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Decision Tree Regressor",
+      "model_slug": "decision_tree_regressor",
+      "best_params": {
+        "model__max_depth": 7,
+        "model__min_samples_leaf": 2
+      },
+      "cv_primary_mean": 1.5706,
+      "cv_primary_std": 0.2828,
+      "cv_secondary_mean": 0.8773,
+      "cv_secondary_std": 0.0191,
+      "model_path": "models/math_reg_midyear_decision_tree_regressor.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Random Forest Regressor",
+      "model_slug": "random_forest_regressor",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 1.5007,
+      "cv_primary_std": 0.4464,
+      "cv_secondary_mean": 0.8898,
+      "cv_secondary_std": 0.0344,
+      "model_path": "models/math_reg_midyear_random_forest_regressor.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Gradient Boosting Regressor",
+      "model_slug": "gradient_boosting_regressor",
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 3,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 1.5415,
+      "cv_primary_std": 0.4458,
+      "cv_secondary_mean": 0.8826,
+      "cv_secondary_std": 0.0373,
+      "model_path": "models/math_reg_midyear_gradient_boosting_regressor.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "classification",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Logistic Regression",
+      "model_slug": "logistic_regression",
+      "best_params": {},
+      "cv_primary_mean": 0.9177,
+      "cv_primary_std": 0.0325,
+      "cv_secondary_mean": 0.9387,
+      "cv_secondary_std": 0.0245,
+      "model_path": "models/math_cls_midyear_logistic_regression.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "classification",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Decision Tree Classifier",
+      "model_slug": "decision_tree_classifier",
+      "best_params": {
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 10
+      },
+      "cv_primary_mean": 0.9335,
+      "cv_primary_std": 0.0065,
+      "cv_secondary_mean": 0.9506,
+      "cv_secondary_std": 0.0048,
+      "model_path": "models/math_cls_midyear_decision_tree_classifier.joblib"
+    },
+    {
+      "subject": "math",
+      "task": "classification",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Random Forest Classifier",
+      "model_slug": "random_forest_classifier",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 0.924,
+      "cv_primary_std": 0.0212,
+      "cv_secondary_mean": 0.9435,
+      "cv_secondary_std": 0.0164,
+      "model_path": "models/math_cls_midyear_random_forest_classifier.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Linear Regression",
+      "model_slug": "linear_regression",
+      "best_params": {},
+      "cv_primary_mean": 2.7897,
+      "cv_primary_std": 0.3034,
+      "cv_secondary_mean": 0.2256,
+      "cv_secondary_std": 0.146,
+      "model_path": "models/por_reg_early_linear_regression.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Decision Tree Regressor",
+      "model_slug": "decision_tree_regressor",
+      "best_params": {
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 10
+      },
+      "cv_primary_mean": 2.7698,
+      "cv_primary_std": 0.2036,
+      "cv_secondary_mean": 0.2335,
+      "cv_secondary_std": 0.1324,
+      "model_path": "models/por_reg_early_decision_tree_regressor.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Random Forest Regressor",
+      "model_slug": "random_forest_regressor",
+      "best_params": {
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 5,
+        "model__n_estimators": 200
+      },
+      "cv_primary_mean": 2.6567,
+      "cv_primary_std": 0.3256,
+      "cv_secondary_mean": 0.3064,
+      "cv_secondary_std": 0.0792,
+      "model_path": "models/por_reg_early_random_forest_regressor.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Gradient Boosting Regressor",
+      "model_slug": "gradient_boosting_regressor",
+      "best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 2.7461,
+      "cv_primary_std": 0.2907,
+      "cv_secondary_mean": 0.2575,
+      "cv_secondary_std": 0.0753,
+      "model_path": "models/por_reg_early_gradient_boosting_regressor.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "classification",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Logistic Regression",
+      "model_slug": "logistic_regression",
+      "best_params": {},
+      "cv_primary_mean": 0.8613,
+      "cv_primary_std": 0.0215,
+      "cv_secondary_mean": 0.9204,
+      "cv_secondary_std": 0.0123,
+      "model_path": "models/por_cls_early_logistic_regression.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "classification",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Decision Tree Classifier",
+      "model_slug": "decision_tree_classifier",
+      "best_params": {
+        "model__max_depth": 4,
+        "model__min_samples_leaf": 5
+      },
+      "cv_primary_mean": 0.8728,
+      "cv_primary_std": 0.0141,
+      "cv_secondary_mean": 0.9259,
+      "cv_secondary_std": 0.0081,
+      "model_path": "models/por_cls_early_decision_tree_classifier.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "classification",
+      "scenario": "early",
+      "scenario_label": "Model A (Early: No G1/G2)",
+      "include_prior_grades": false,
+      "model_name": "Random Forest Classifier",
+      "model_slug": "random_forest_classifier",
+      "best_params": {
+        "model__max_depth": null,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 200
+      },
+      "cv_primary_mean": 0.8594,
+      "cv_primary_std": 0.0141,
+      "cv_secondary_mean": 0.9221,
+      "cv_secondary_std": 0.0083,
+      "model_path": "models/por_cls_early_random_forest_classifier.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Linear Regression",
+      "model_slug": "linear_regression",
+      "best_params": {},
+      "cv_primary_mean": 1.3322,
+      "cv_primary_std": 0.2626,
+      "cv_secondary_mean": 0.8261,
+      "cv_secondary_std": 0.0392,
+      "model_path": "models/por_reg_midyear_linear_regression.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Decision Tree Regressor",
+      "model_slug": "decision_tree_regressor",
+      "best_params": {
+        "model__max_depth": 3,
+        "model__min_samples_leaf": 2
+      },
+      "cv_primary_mean": 1.4159,
+      "cv_primary_std": 0.2148,
+      "cv_secondary_mean": 0.802,
+      "cv_secondary_std": 0.0384,
+      "model_path": "models/por_reg_midyear_decision_tree_regressor.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Random Forest Regressor",
+      "model_slug": "random_forest_regressor",
+      "best_params": {
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 1.2976,
+      "cv_primary_std": 0.2277,
+      "cv_secondary_mean": 0.8322,
+      "cv_secondary_std": 0.0422,
+      "model_path": "models/por_reg_midyear_random_forest_regressor.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "regression",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Gradient Boosting Regressor",
+      "model_slug": "gradient_boosting_regressor",
+      "best_params": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 2,
+        "model__n_estimators": 50
+      },
+      "cv_primary_mean": 1.2653,
+      "cv_primary_std": 0.2684,
+      "cv_secondary_mean": 0.8414,
+      "cv_secondary_std": 0.0459,
+      "model_path": "models/por_reg_midyear_gradient_boosting_regressor.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "classification",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Logistic Regression",
+      "model_slug": "logistic_regression",
+      "best_params": {},
+      "cv_primary_mean": 0.9345,
+      "cv_primary_std": 0.026,
+      "cv_secondary_mean": 0.9618,
+      "cv_secondary_std": 0.0152,
+      "model_path": "models/por_cls_midyear_logistic_regression.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "classification",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Decision Tree Classifier",
+      "model_slug": "decision_tree_classifier",
+      "best_params": {
+        "model__max_depth": 4,
+        "model__min_samples_leaf": 10
+      },
+      "cv_primary_mean": 0.9171,
+      "cv_primary_std": 0.0132,
+      "cv_secondary_mean": 0.9513,
+      "cv_secondary_std": 0.0082,
+      "model_path": "models/por_cls_midyear_decision_tree_classifier.joblib"
+    },
+    {
+      "subject": "por",
+      "task": "classification",
+      "scenario": "midyear",
+      "scenario_label": "Model B (Mid-Year: With G1/G2)",
+      "include_prior_grades": true,
+      "model_name": "Random Forest Classifier",
+      "model_slug": "random_forest_classifier",
+      "best_params": {
+        "model__max_depth": 8,
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 100
+      },
+      "cv_primary_mean": 0.9345,
+      "cv_primary_std": 0.0141,
+      "cv_secondary_mean": 0.9621,
+      "cv_secondary_std": 0.0077,
+      "model_path": "models/por_cls_midyear_random_forest_classifier.joblib"
+    }
+  ],
+  "best_cv_selected": {
+    "math_regression_early": {
+      "model_name": "Gradient Boosting Regressor",
+      "model_slug": "gradient_boosting_regressor",
+      "model_path": "models/math_reg_early_gradient_boosting_regressor.joblib",
+      "selected_by": "lowest_cv_rmse"
+    },
+    "math_regression_midyear": {
+      "model_name": "Random Forest Regressor",
+      "model_slug": "random_forest_regressor",
+      "model_path": "models/math_reg_midyear_random_forest_regressor.joblib",
+      "selected_by": "lowest_cv_rmse"
+    },
+    "math_classification_early": {
+      "model_name": "Random Forest Classifier",
+      "model_slug": "random_forest_classifier",
+      "model_path": "models/math_cls_early_random_forest_classifier.joblib",
+      "selected_by": "highest_cv_f1"
+    },
+    "math_classification_midyear": {
+      "model_name": "Decision Tree Classifier",
+      "model_slug": "decision_tree_classifier",
+      "model_path": "models/math_cls_midyear_decision_tree_classifier.joblib",
+      "selected_by": "highest_cv_f1"
+    },
+    "por_regression_early": {
+      "model_name": "Random Forest Regressor",
+      "model_slug": "random_forest_regressor",
+      "model_path": "models/por_reg_early_random_forest_regressor.joblib",
+      "selected_by": "lowest_cv_rmse"
+    },
+    "por_regression_midyear": {
+      "model_name": "Gradient Boosting Regressor",
+      "model_slug": "gradient_boosting_regressor",
+      "model_path": "models/por_reg_midyear_gradient_boosting_regressor.joblib",
+      "selected_by": "lowest_cv_rmse"
+    },
+    "por_classification_early": {
+      "model_name": "Decision Tree Classifier",
+      "model_slug": "decision_tree_classifier",
+      "model_path": "models/por_cls_early_decision_tree_classifier.joblib",
+      "selected_by": "highest_cv_f1"
+    },
+    "por_classification_midyear": {
+      "model_name": "Random Forest Classifier",
+      "model_slug": "random_forest_classifier",
+      "model_path": "models/por_cls_midyear_random_forest_classifier.joblib",
+      "selected_by": "highest_cv_f1"
+    }
+  }
+}
