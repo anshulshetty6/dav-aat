@@ -82,3 +82,36 @@ def render_callout(
         """,
         unsafe_allow_html=True,
     )
+
+
+def render_prediction_hero_card(
+    label: str,
+    value: str,
+    badge_text: str,
+    meta: str,
+    accent: str = "blue",
+) -> None:
+    """Render a prominent primary prediction outcome card."""
+    accent_cls = (
+        f"prediction-hero-{accent}"
+        if accent in {"blue", "teal", "rose"}
+        else "prediction-hero-blue"
+    )
+    badge_cls = (
+        "badge-pass"
+        if accent == "teal"
+        else ("badge-fail" if accent == "rose" else "badge-blue")
+    )
+    st.markdown(
+        f"""
+        <div class="prediction-hero-card {accent_cls}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="prediction-hero-label">{escape(label)}</span>
+                <span class="badge-pill {badge_cls}">{escape(badge_text)}</span>
+            </div>
+            <div class="prediction-hero-value">{escape(value)}</div>
+            <div class="prediction-hero-meta">{escape(meta)}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )

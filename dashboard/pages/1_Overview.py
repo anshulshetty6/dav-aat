@@ -95,7 +95,7 @@ render_section_header(
     "Mathematics shows wider grade dispersion and a sharper spike at G3 = 0 than Portuguese.",
 )
 
-col_left, col_right = st.columns(2)
+col_left, col_right = st.columns(2, gap="large")
 with col_left:
     st.plotly_chart(
         build_subject_grade_overlay(math_df, por_df),
@@ -112,7 +112,7 @@ render_section_header(
     "Mean performance across First Period (G1), Second Period (G2), and Final Grade (G3).",
 )
 
-col_prog, col_tbl = st.columns([1.2, 1.0])
+col_prog, col_tbl = st.columns([1.15, 1.05], gap="large")
 with col_prog:
     st.plotly_chart(
         build_period_progression_chart(math_df, por_df),
@@ -154,7 +154,7 @@ with col_tbl:
             },
         ]
     )
-    st.dataframe(summary_rows, width="stretch", hide_index=True, height=265)
+    st.dataframe(summary_rows, width="stretch", hide_index=True, height=252)
 
     render_callout(
         title="Analytical Caveat: Zero-Grade Records (G3 = 0)",

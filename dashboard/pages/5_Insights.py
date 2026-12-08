@@ -85,7 +85,7 @@ cls_comp = comp_df[comp_df["task"] == "Classification"].copy()
 cls_comp["fail_specificity"] = cls_comp["tn"] / (cls_comp["tn"] + cls_comp["fp"])
 cls_comp["majority_baseline"] = (cls_comp["fn"] + cls_comp["tp"]) / cls_comp["n_test"]
 
-c_reg, c_cls = st.columns(2)
+c_reg, c_cls = st.columns(2, gap="large")
 with c_reg:
     reg_fig = go.Figure()
     reg_fig.add_trace(
@@ -121,7 +121,7 @@ with c_reg:
     )
     reg_fig.update_yaxes(range=[0, 5.0])
     st.plotly_chart(
-        apply_dark_layout(reg_fig, "Regression CV Winners: Early vs. Mid-Year RMSE", height=430),
+        apply_dark_layout(reg_fig, "Regression CV Winners: Early vs. Mid-Year RMSE", height=445),
         width="stretch",
     )
 
@@ -172,7 +172,7 @@ with c_cls:
     )
     cls_fig.update_yaxes(range=[0, 108])
     st.plotly_chart(
-        apply_dark_layout(cls_fig, "Classification: Accuracy vs. Fail Specificity & Baseline", height=430),
+        apply_dark_layout(cls_fig, "Classification: Accuracy vs. Fail Specificity & Baseline", height=445),
         width="stretch",
     )
 
@@ -198,7 +198,7 @@ render_section_header(
     "Cumulative course mastery dominates variance in G3.",
 )
 
-g_left, g_right = st.columns([1.15, 1.0])
+g_left, g_right = st.columns([1.15, 1.0], gap="large")
 with g_left:
     imp_share_df = pd.DataFrame(
         [
@@ -227,9 +227,13 @@ with g_left:
                 textposition="inside",
             )
         )
-    share_fig.update_layout(barmode="stack", yaxis_title="Random Forest Importance Share (%)")
+    share_fig.update_layout(
+        barmode="stack",
+        yaxis_title="Random Forest Importance Share (%)",
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0),
+    )
     st.plotly_chart(
-        apply_dark_layout(share_fig, "Mid-Year Random Forest Split Importance Shift", height=350),
+        apply_dark_layout(share_fig, "Mid-Year Random Forest Split Importance Shift", height=390),
         width="stretch",
     )
 

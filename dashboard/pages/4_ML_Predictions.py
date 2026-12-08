@@ -20,6 +20,7 @@ from dashboard.utils.ui_components import (
     render_callout,
     render_kpi_card,
     render_page_hero,
+    render_prediction_hero_card,
     render_section_header,
 )
 from src.config import PALETTE, SUBJECT_LABELS, VALID_CATEGORIES, VALID_NUMERIC_RANGES
@@ -107,14 +108,15 @@ for col, default_val in default_profile.items():
 
 render_section_header(
     "Quick Sample Student Presets",
-    "Load a real non-target profile from the cleaned dataset, or customize all input attributes below.",
+    "Load a real non-target student profile from the cleaned dataset, or customize any attribute below.",
 )
-p1, p2, p3 = st.columns(3)
-preset_names = list(profiles.keys())
-for col_widget, preset_name in zip([p1, p2, p3], preset_names):
-    with col_widget:
-        if st.button(f"Load: {preset_name}", width="stretch"):
-            _apply_profile_to_state(profiles[preset_name])
+with st.container(border=True):
+    p1, p2, p3 = st.columns(3, gap="medium")
+    preset_names = list(profiles.keys())
+    for col_widget, preset_name in zip([p1, p2, p3], preset_names):
+        with col_widget:
+            if st.button(f"Load: {preset_name}", width="stretch"):
+                _apply_profile_to_state(profiles[preset_name])
 
 include_prior = scenario_key == "midyear"
 num_cols, ord_cols, cat_cols = get_feature_lists(include_prior)
@@ -391,46 +393,55 @@ if submitted or True:
     reg_bench = result["reg_bench"]
     cls_bench = result["cls_bench"]
 
-    r1, r2, r3, r4 = st.columns(4)
-    with r1:
-        clip_note = f" (raw {result['raw_predicted_g3']:.2f} clipped)" if result["was_clipped"] else ""
-        render_kpi_card(
-            "Predicted Final Grade (G3)",
-            f"{result['predicted_g3']:.2f} / 20",
-            f"Tier: {result['predicted_band']}{clip_note}",
+    is_pass = result["cls_predicted_class"] == 1
+    clip_note = f" (raw {result['raw_predicted_g3']:.2f} clipped)" if result["was_clipped"] else ""
+    prob_txt = (
+        f"P(Pass) = {result['prob_pass'] * 100:.1f}%  •  P(Fail) = {result['prob_fail'] * 100:.1f}%"
+        if result["prob_pass"] is not None
+        else "Class probability unavailable for this estimator"
+    )
+
+    hero_l, hero_r = st.columns(2, gap="large")
+    with hero_l:
+        render_prediction_hero_card(
+            label=f"Regression Prediction • {result['reg_meta']['model_name']}",
+            value=f"{result['predicted_g3']:.2f} / 20",
+            badge_text=f"Tier: {result['predicted_band']}",
+            meta=f"Predicted Final Grade (G3) on 0–20 scale{clip_note}",
             accent="blue" if result["predicted_pass_from_g3"] else "rose",
         )
-    with r2:
-        is_pass = result["cls_predicted_class"] == 1
-        prob_txt = (
-            f"P(Pass) = {result['prob_pass'] * 100:.1f}% • P(Fail) = {result['prob_fail'] * 100:.1f}%"
-            if result["prob_pass"] is not None
-            else "Class probability unavailable"
-        )
-        render_kpi_card(
-            "Classification Outcome",
-            "PASS" if is_pass else "FAIL",
-            prob_txt,
+    with hero_r:
+        render_prediction_hero_card(
+            label=f"Classification Outcome • {result['cls_meta']['model_name']}",
+            value="PASS (G3 >= 10)" if is_pass else "FAIL (G3 < 10)",
+            badge_text="PASSING OUTCOME" if is_pass else "AT-RISK / FAIL",
+            meta=prob_txt,
             accent="teal" if is_pass else "rose",
         )
-    with r3:
+
+    st.markdown(
+        '<div class="benchmark-subhead">Held-Out Test Benchmark Context (20% Partition)</div>',
+        unsafe_allow_html=True,
+    )
+    b1, b2 = st.columns(2, gap="large")
+    with b1:
         render_kpi_card(
-            "Regression Test Error",
+            "Regression Test Error & Fit",
             f"RMSE {reg_bench.get('rmse', 'N/A')}",
-            f"MAE {reg_bench.get('mae', 'N/A')} • Test R² {reg_bench.get('r2', 'N/A')}",
+            f"Test MAE: {reg_bench.get('mae', 'N/A')}  •  Test R²: {reg_bench.get('r2', 'N/A')}  •  CV RMSE: {reg_bench.get('cv_primary_mean', 'N/A')}",
             accent="sky",
         )
-    with r4:
+    with b2:
         fail_spec = cls_bench.get("fail_specificity", "N/A")
         render_kpi_card(
-            "Classifier Fail Specificity",
-            f"{fail_spec:.2%}" if isinstance(fail_spec, float) else str(fail_spec),
-            f"Test Acc {cls_bench.get('accuracy', 'N/A')} • Test F1 {cls_bench.get('f1', 'N/A')}",
+            "Classifier Accuracy & Fail Specificity",
+            f"Fail Specificity {fail_spec:.2%}" if isinstance(fail_spec, float) else str(fail_spec),
+            f"Test Accuracy: {cls_bench.get('accuracy', 'N/A')}  •  Test F1: {cls_bench.get('f1', 'N/A')}  •  CV F1: {cls_bench.get('cv_secondary_mean', 'N/A')}",
             accent="amber" if isinstance(fail_spec, float) and fail_spec < 0.5 else "teal",
         )
 
     # Probability bar & uncertainty caveats
-    col_prob, col_cav = st.columns([1.0, 1.35])
+    col_prob, col_cav = st.columns([1.0, 1.35], gap="large")
     with col_prob:
         if result["prob_pass"] is not None:
             prob_fig = go.Figure(
@@ -441,11 +452,12 @@ if submitted or True:
                     marker_color=[PALETTE["rose"], PALETTE["teal"]],
                     text=[f"{result['prob_fail'] * 100:.1f}%", f"{result['prob_pass'] * 100:.1f}%"],
                     textposition="outside",
+                    textfont=dict(size=12, color="#F8FAFC"),
                 )
             )
-            prob_fig.update_xaxes(range=[0, 128], title="Predicted Class Probability (%)")
+            prob_fig.update_xaxes(range=[0, 130], title="Predicted Class Probability (%)")
             st.plotly_chart(
-                apply_dark_layout(prob_fig, f"Classifier Probability ({result['cls_meta']['model_name']})", height=250),
+                apply_dark_layout(prob_fig, f"Classifier Probability ({result['cls_meta']['model_name']})", height=275),
                 width="stretch",
             )
 

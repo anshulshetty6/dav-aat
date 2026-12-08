@@ -14,50 +14,60 @@ from src.config import PALETTE, PASS_THRESHOLD, SUBJECT_LABELS
 
 CHART_BG = "rgba(17, 28, 51, 0.72)"
 PAPER_BG = "rgba(0, 0, 0, 0)"
-GRID_COLOR = "rgba(100, 116, 139, 0.22)"
-TEXT_COLOR = "#E2E8F0"
-MUTED_TEXT = "#94A3B8"
+GRID_COLOR = "rgba(100, 116, 139, 0.24)"
+TEXT_COLOR = "#F1F5F9"
+MUTED_TEXT = "#B8C7DA"
 
 
-def apply_dark_layout(fig: go.Figure, title: str = "", height: int = 400) -> go.Figure:
+def apply_dark_layout(
+    fig: go.Figure,
+    title: str = "",
+    height: int = 420,
+    top_margin: int | None = None,
+) -> go.Figure:
     """Apply consistent dark-navy SaaS styling to any Plotly figure."""
+    has_h_legend = getattr(fig.layout.legend, "orientation", None) == "h"
+    computed_top = top_margin if top_margin is not None else (76 if (title and has_h_legend) else (56 if title else 30))
     fig.update_layout(
+        autosize=True,
         title=dict(
             text=title,
-            font=dict(size=15, color="#F8FAFC", family="Inter, sans-serif"),
+            font=dict(size=16, color="#FFFFFF", family="Inter, sans-serif"),
             x=0.01,
             xanchor="left",
+            y=0.97,
+            yanchor="top",
         ),
         height=height,
         paper_bgcolor=PAPER_BG,
         plot_bgcolor=CHART_BG,
-        font=dict(color=TEXT_COLOR, family="Inter, sans-serif", size=12),
-        margin=dict(l=46, r=24, t=52 if title else 28, b=46),
+        font=dict(color=TEXT_COLOR, family="Inter, sans-serif", size=13),
+        margin=dict(l=52, r=26, t=computed_top, b=52),
         legend=dict(
-            bgcolor="rgba(15, 23, 42, 0.78)",
-            bordercolor="rgba(51, 65, 85, 0.7)",
+            bgcolor="rgba(15, 23, 42, 0.84)",
+            bordercolor="rgba(71, 85, 105, 0.75)",
             borderwidth=1,
-            font=dict(color=TEXT_COLOR, size=11),
+            font=dict(color=TEXT_COLOR, size=12),
         ),
         hoverlabel=dict(
             bgcolor="#0F172A",
             bordercolor=PALETTE["sky"],
-            font=dict(color="#F8FAFC", size=12),
+            font=dict(color="#FFFFFF", size=12.5),
         ),
     )
     fig.update_xaxes(
         gridcolor=GRID_COLOR,
         zerolinecolor=GRID_COLOR,
-        linecolor="rgba(51, 65, 85, 0.7)",
-        tickfont=dict(color=MUTED_TEXT),
-        title_font=dict(color=TEXT_COLOR),
+        linecolor="rgba(71, 85, 105, 0.75)",
+        tickfont=dict(color=MUTED_TEXT, size=12),
+        title_font=dict(color=TEXT_COLOR, size=13),
     )
     fig.update_yaxes(
         gridcolor=GRID_COLOR,
         zerolinecolor=GRID_COLOR,
-        linecolor="rgba(51, 65, 85, 0.7)",
-        tickfont=dict(color=MUTED_TEXT),
-        title_font=dict(color=TEXT_COLOR),
+        linecolor="rgba(71, 85, 105, 0.75)",
+        tickfont=dict(color=MUTED_TEXT, size=12),
+        title_font=dict(color=TEXT_COLOR, size=13),
     )
     return fig
 
@@ -91,7 +101,8 @@ def build_subject_grade_overlay(math_df: pd.DataFrame, por_df: pd.DataFrame) -> 
         line_color=PALETTE["amber"],
         annotation_text="Pass Threshold (G3 >= 10)",
         annotation_position="top left",
-        annotation_font_color=PALETTE["amber"],
+        annotation_yshift=6,
+        annotation_font=dict(color=PALETTE["amber"], size=11.5),
     )
     fig.update_layout(
         barmode="overlay",
@@ -99,7 +110,7 @@ def build_subject_grade_overlay(math_df: pd.DataFrame, por_df: pd.DataFrame) -> 
         yaxis_title="Share of Students (%)",
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0),
     )
-    return apply_dark_layout(fig, "Final Grade (G3) Distribution: Mathematics vs. Portuguese", height=410)
+    return apply_dark_layout(fig, "Final Grade (G3) Distribution: Mathematics vs. Portuguese", height=445)
 
 
 def build_grade_band_comparison(math_df: pd.DataFrame, por_df: pd.DataFrame) -> go.Figure:
@@ -130,16 +141,16 @@ def build_grade_band_comparison(math_df: pd.DataFrame, por_df: pd.DataFrame) -> 
     )
     fig.update_traces(
         textposition="outside",
-        textfont=dict(size=10),
+        textfont=dict(size=11, color=TEXT_COLOR),
         hovertemplate="%{x}<br>%{fullData.name}: %{y:.1f}% (n=%{customdata[0]})<extra></extra>",
     )
     fig.update_layout(
-        bargap=0.25,
+        bargap=0.26,
         bargroupgap=0.14,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0),
     )
-    fig.update_yaxes(range=[0, max(band_df["Percentage"].max() * 1.22, 10)], title="Students (%)")
-    return apply_dark_layout(fig, "Academic Performance Tiers by Subject", height=410)
+    fig.update_yaxes(range=[0, max(band_df["Percentage"].max() * 1.24, 10)], title="Students (%)")
+    return apply_dark_layout(fig, "Academic Performance Tiers by Subject", height=445)
 
 
 def build_period_progression_chart(math_df: pd.DataFrame, por_df: pd.DataFrame) -> go.Figure:
@@ -167,8 +178,11 @@ def build_period_progression_chart(math_df: pd.DataFrame, por_df: pd.DataFrame) 
             )
         )
     fig.add_hline(y=PASS_THRESHOLD, line_dash="dot", line_color=PALETTE["amber"])
-    fig.update_yaxes(range=[8, 14], title="Mean Grade (0-20 Scale)")
-    return apply_dark_layout(fig, "Term-by-Term Grade Trajectory (G1 -> G2 -> G3)", height=360)
+    fig.update_layout(
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0),
+    )
+    fig.update_yaxes(range=[8.5, 13.8], title="Mean Grade (0-20 Scale)")
+    return apply_dark_layout(fig, "Term-by-Term Grade Trajectory (G1 -> G2 -> G3)", height=395)
 
 
 def build_single_subject_grade_hist(df: pd.DataFrame, subject_key: str, col: str = "G3") -> go.Figure:
@@ -184,7 +198,7 @@ def build_single_subject_grade_hist(df: pd.DataFrame, subject_key: str, col: str
     fig.add_vline(x=PASS_THRESHOLD - 0.5, line_dash="dash", line_color=PALETTE["amber"])
     fig.update_xaxes(title=f"{col} Score (0-20)", dtick=2)
     fig.update_yaxes(title="Student Count")
-    return apply_dark_layout(fig, f"{SUBJECT_LABELS[subject_key]}: {col} Distribution (n={len(df)})", height=360)
+    return apply_dark_layout(fig, f"{SUBJECT_LABELS[subject_key]}: {col} Distribution (n={len(df)})", height=390)
 
 
 def build_correlation_heatmap(corr_df: pd.DataFrame, title: str) -> go.Figure:
@@ -201,9 +215,9 @@ def build_correlation_heatmap(corr_df: pd.DataFrame, title: str) -> go.Figure:
         ],
         aspect="auto",
     )
-    fig.update_traces(textfont=dict(size=10, color="#F8FAFC"))
-    fig.update_layout(coloraxis_colorbar=dict(title="Corr", tickfont=dict(color=TEXT_COLOR)))
-    return apply_dark_layout(fig, title, height=540)
+    fig.update_traces(textfont=dict(size=11, color="#FFFFFF"))
+    fig.update_layout(coloraxis_colorbar=dict(title="Corr", tickfont=dict(color=TEXT_COLOR, size=11)))
+    return apply_dark_layout(fig, title, height=580)
 
 
 def build_factor_boxplot_and_passrate(
@@ -243,7 +257,7 @@ def build_factor_boxplot_and_passrate(
     )
     fig.add_hline(y=PASS_THRESHOLD, line_dash="dash", line_color=PALETTE["amber"])
     fig.update_layout(showlegend=False, xaxis_title=group_col, yaxis_title="Final Grade (G3)")
-    return apply_dark_layout(fig, title, height=370)
+    return apply_dark_layout(fig, title, height=400)
 
 
 def build_group_pass_bar(
@@ -266,14 +280,15 @@ def build_group_pass_bar(
             y=stats_df["pass_rate_pct"],
             text=stats_df.apply(lambda r: f"{r['pass_rate_pct']:.1f}% (n={int(r['count'])})", axis=1),
             textposition="outside",
+            textfont=dict(size=11, color=TEXT_COLOR),
             marker_color=PALETTE["teal"],
             customdata=stats_df[["mean", "median"]],
             hovertemplate="%{x}<br>Pass Rate: %{y:.1f}%<br>Mean G3: %{customdata[0]:.2f}<br>Median G3: %{customdata[1]:.1f}<extra></extra>",
         )
     )
-    fig.update_yaxes(range=[0, 115], title="Pass Rate (%)")
+    fig.update_yaxes(range=[0, 118], title="Pass Rate (%)")
     fig.update_xaxes(title=group_col)
-    return apply_dark_layout(fig, title, height=370)
+    return apply_dark_layout(fig, title, height=400)
 
 
 def build_absences_scatter(df: pd.DataFrame, subject_label: str) -> go.Figure:
@@ -291,13 +306,16 @@ def build_absences_scatter(df: pd.DataFrame, subject_label: str) -> go.Figure:
             "Non-Zero Grade (G3 > 0)": PALETTE["sky"],
             "Zero Grade (G3 = 0, Unknown Cause)": PALETTE["rose"],
         },
-        opacity=0.78,
+        opacity=0.8,
         hover_data=["G1", "G2", "failures", "studytime"],
     )
     fig.add_hline(y=PASS_THRESHOLD, line_dash="dash", line_color=PALETTE["amber"])
+    fig.update_layout(
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1.0, title_text=""),
+    )
     fig.update_xaxes(title="Recorded Absences")
     fig.update_yaxes(title="Final Grade (G3)", range=[-1, 21])
-    return apply_dark_layout(fig, f"{subject_label}: Absences vs. Final Grade (G3)", height=390)
+    return apply_dark_layout(fig, f"{subject_label}: Absences vs. Final Grade (G3)", height=420)
 
 
 def build_feature_importance_bar(imp_df: pd.DataFrame, title: str, top_n: int = 12) -> go.Figure:
@@ -310,12 +328,13 @@ def build_feature_importance_bar(imp_df: pd.DataFrame, title: str, top_n: int = 
             orientation="h",
             text=sub["importance_pct"].map(lambda v: f"{v:.1f}%"),
             textposition="outside",
+            textfont=dict(size=11, color=TEXT_COLOR),
             marker_color=PALETTE["sky"],
             customdata=sub["description"],
             hovertemplate="<b>%{y}</b><br>Importance: %{x:.2f}%<br>%{customdata}<extra></extra>",
         )
     )
-    max_x = max(float(sub["importance_pct"].max()) * 1.2, 10.0) if not sub.empty else 100.0
+    max_x = max(float(sub["importance_pct"].max()) * 1.24, 10.0) if not sub.empty else 100.0
     fig.update_xaxes(range=[0, max_x], title="Aggregated Importance Share (%)")
     fig.update_yaxes(title="")
-    return apply_dark_layout(fig, title, height=max(320, 28 * len(sub) + 80))
+    return apply_dark_layout(fig, title, height=max(360, 30 * len(sub) + 95))

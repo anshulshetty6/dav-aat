@@ -37,7 +37,7 @@ def _render_factor_pair(
     order: list | None = None,
 ) -> None:
     """Render side-by-side boxplot, pass-rate bar chart, and statistical test note."""
-    c_left, c_right = st.columns(2)
+    c_left, c_right = st.columns(2, gap="large")
     with c_left:
         st.plotly_chart(
             build_factor_boxplot_and_passrate(
@@ -65,22 +65,23 @@ def _render_factor_pair(
     if label_map:
         stats_tbl[col] = stats_tbl[col].map(lambda x: f"{x} ({label_map.get(x, x)})")
 
-    c_stat, c_tbl = st.columns([1.0, 1.35])
+    c_stat, c_tbl = st.columns([1.0, 1.3], gap="large")
     with c_stat:
         if sig["valid"]:
             p_str = f"{sig['p_value']:.4f}" if sig["p_value"] >= 0.0001 else f"{sig['p_value']:.2e}"
             sig_note = (
-                "Statistically significant group difference (p < 0.05)"
+                "Statistically significant difference across groups (p < 0.05)."
                 if sig["p_value"] < 0.05
-                else "No statistically significant group difference at alpha = 0.05"
+                else "No statistically significant group difference at alpha = 0.05."
             )
             render_callout(
-                title=f"{sig['test_name']} Test ({col})",
-                body=f"Statistic = {sig['stat']} | p-value = {p_str}. {sig_note}.",
+                title=f"{sig['test_name']} Significance Test ({col})",
+                body=f"Test Statistic = {sig['stat']}  |  p-value = {p_str}. {sig_note}",
                 kind="info" if sig["p_value"] < 0.05 else "warn",
             )
     with c_tbl:
-        st.dataframe(stats_tbl, width="stretch", hide_index=True)
+        table_height = min(300, max(145, 42 * len(stats_tbl) + 42))
+        st.dataframe(stats_tbl, width="stretch", hide_index=True, height=table_height)
 
 
 render_page_hero(
@@ -159,13 +160,14 @@ with tab1:
     )
     if support_col == "schoolsup":
         render_callout(
-            title="Selection / Intervention Bias on school_support",
+            title="Important: Selection / Intervention Bias on Extra School Support (schoolsup)",
             body=(
-                "Students receiving extra school support (schoolsup = yes) have lower mean grades "
-                "in both subjects. This reflects intervention selection—struggling students are "
-                "more likely to be assigned extra support—not that support lowers grades."
+                "Students receiving extra school support (schoolsup = yes) show LOWER mean final grades "
+                "in both subjects (Mathematics: 9.43 vs. 10.56, p = 0.0028; Portuguese: 11.28 vs. 11.98, p = 0.0261). "
+                "This reflects intervention selection—academically struggling students are enrolled into extra "
+                "support—not a harmful causal effect of tutoring."
             ),
-            kind="warn",
+            kind="danger",
         )
 
 with tab2:
